@@ -8,6 +8,9 @@ const DATASETS = [
 const SEASONS = ["Winter", "Spring", "Summer", "Fall"];
 const BANDS = ["Top 5% price hours", "Other hours"];
 const TZ = "America/Edmonton";
+// One geometry for every chart so plot areas line up across cards.
+const CHART_H = 260;
+const LABEL_COL = 140; // left margin of horizontal bar charts (fuel names)
 
 const root = document.querySelector(".viz-root");
 const $ = (id) => document.getElementById(id);
@@ -38,9 +41,11 @@ const localLabel = (s) => s.slice(0, 16).replace("T", " ");
 function base(el, extra = {}) {
   return {
     width: Math.max(300, el.clientWidth),
-    height: 280,
-    marginLeft: 52,
+    height: CHART_H,
+    marginTop: 24,
     marginRight: 16,
+    marginBottom: 32,
+    marginLeft: 56,
     style: {
       background: "transparent",
       color: css("--text-secondary"),
@@ -93,7 +98,6 @@ function monthly(D) {
   const peak = data.reduce((a, b) => (b.avg_price > a.avg_price ? b : a));
   const c = series(1);
   render(el, Plot.plot(base(el, {
-    height: 300,
     y: { label: "$/MWh", tickFormat: priceAxis, nice: true },
     x: { label: null, type: "utc" },
     marks: [
@@ -104,13 +108,13 @@ function monthly(D) {
       Plot.dot([peak], { x: "date", y: "avg_price", r: 4, fill: c, stroke: css("--surface-1"), strokeWidth: 2 }),
       Plot.text([peak], {
         x: "date", y: "avg_price", dx: 8, textAnchor: "start", fill: css("--text-primary"),
-        text: (d) => `Peak ${price(d.avg_price)} · ${monthFmt.format(d.date)}`,
+        text: (d) => `${monthFmt.format(d.date)}: ${price(d.avg_price)}`,
       }),
       Plot.ruleX(data, Plot.pointerX({ x: "date", stroke: css("--axis") })),
       Plot.dot(data, Plot.pointerX({ x: "date", y: "avg_price", r: 4, fill: c, stroke: css("--surface-1"), strokeWidth: 2 })),
       Plot.tip(data, Plot.pointerX({
         x: "date", y: "avg_price", ...tipStyle(),
-        title: (d) => `${monthFmt.format(d.date)}\nAverage ${price(d.avg_price)}\nOn-peak ${price(d.on_peak_avg)} · Off-peak ${price(d.off_peak_avg)}\nHighest hour ${price(d.max_price)}`,
+        title: (d) => `${monthFmt.format(d.date)}\nAverage ${price(d.avg_price)}\nOn-peak ${price(d.on_peak_avg)}, off-peak ${price(d.off_peak_avg)}\nHighest hour ${price(d.max_price)}`,
       })),
     ],
   })));
@@ -192,8 +196,7 @@ function spikes(D) {
   const inset = barInset(width, data.length);
   const c = series(1);
   render(el, Plot.plot(base(el, {
-    height: 220,
-    y: { label: "Episodes", nice: true },
+    y: { label: "Spikes", nice: true },
     x: { label: null, padding: 0.2, type: "band" },
     marks: [
       grid(),
@@ -204,7 +207,7 @@ function spikes(D) {
       Plot.text(data, { x: "yearLabel", y: "episodes", text: (d) => nf0.format(d.episodes), dy: -8, fill: css("--text-primary") }),
       Plot.tip(data, Plot.pointerX({
         x: "yearLabel", y: "episodes", ...tipStyle(),
-        title: (d) => `${d.year}: ${d.episodes} episodes\n${d.spike_hours} hours at or above P99`,
+        title: (d) => `${d.year}: ${d.episodes} spikes, ${d.spike_hours} hours in total`,
       })),
     ],
   })));
@@ -220,13 +223,12 @@ function currentMix(D) {
   const el = $("chart-mix");
   const data = D.current_mix.filter((d) => d.net_generation_mw != null);
   if (!data.length) return empty(el, "No generation snapshot yet.");
-  $("mix-sub").textContent = `Average output by fuel, hour starting ${localLabel(data[0].interval_start_mpt)} Alberta time.`;
+  $("mix-sub").textContent = `Hour starting ${localLabel(data[0].interval_start_mpt)}, MW`;
   const c = series(1);
   const order = [...data].sort((a, b) => b.net_generation_mw - a.net_generation_mw).map((d) => d.fuel_name);
   render(el, Plot.plot(base(el, {
-    height: 34 + order.length * 30,
-    marginLeft: 148,
-    marginRight: 70,
+    marginLeft: LABEL_COL,
+    marginRight: 56,
     x: { label: "MW", nice: true, grid: false },
     y: { label: null, domain: order, padding: 0.3 },
     marks: [
@@ -252,7 +254,7 @@ function currentMix(D) {
 function collectingNote(D, what) {
   const fm = D.coverage.find((c) => c.dataset === "fuel_mix");
   const since = fm?.first_mpt ? dayFmt.format(ymd(fm.first_mpt)) : "recently";
-  return `Building history. AESO publishes generation by fuel only as a live snapshot, so the pipeline records it every 15 minutes, starting ${since}. ${what}`;
+  return `Not enough data yet. Generation by fuel is recorded every 15 minutes since ${since}. ${what}`;
 }
 
 function priceBand(D) {
@@ -261,13 +263,12 @@ function priceBand(D) {
   const hoursTop = data.find((d) => d.price_band === BANDS[0])?.hours ?? 0;
   if (hoursTop < 5) {
     $("table-band").textContent = "No data yet.";
-    return empty(el, collectingNote(D, "This chart appears once enough high-price hours have been observed."));
+    return empty(el, collectingNote(D, "This chart fills in as high-price hours are recorded."));
   }
   const colors = [series(1), series(2)];
   const fuels = [...new Set(data.map((d) => d.fuel_name))];
   const plot = Plot.plot(base(el, {
-    marginLeft: 148,
-    height: 40 + fuels.length * 34,
+    marginLeft: LABEL_COL,
     x: { label: "Share of generation", tickFormat: (v) => pct(v), nice: true },
     y: { label: null, domain: fuels, padding: 0.25 },
     fy: { axis: null },
@@ -294,9 +295,9 @@ function renewables(D) {
       { key: "date", label: "Day", fmt: (v) => dayFmt.format(v) },
       { key: "renewable_share", label: "Renewable share", fmt: (v) => pct(v, 1), num: true },
     ]);
-    return empty(el, collectingNote(D, `${data.length} day${data.length === 1 ? "" : "s"} recorded so far; the trend appears after a week.`));
+    return empty(el, collectingNote(D, `Days recorded: ${data.length} of 7 needed.`));
   }
-  const keys = [["renewable_share_7d", "7-day average", series(1)], ["renewable_share_30d", "30-day average", series(2)]];
+  const keys = [["renewable_share_7d", "7 day average", series(1)], ["renewable_share_30d", "30 day average", series(2)]];
   const long = keys.flatMap(([k, label]) => data.map((d) => ({ date: d.date, value: d[k], label })));
   const plot = Plot.plot(base(el, {
     y: { label: "Share", tickFormat: (v) => pct(v), domain: [0, 1] },
@@ -308,15 +309,15 @@ function renewables(D) {
       Plot.lineY(long, { x: "date", y: "value", stroke: "label", strokeWidth: 2 }),
       baseline(),
       Plot.tip(data, Plot.pointerX({ x: "date", y: "renewable_share", ...tipStyle(),
-        title: (d) => `${dayFmt.format(d.date)}\nDay ${pct(d.renewable_share, 1)} (wind ${pct(d.wind_share, 1)}, solar ${pct(d.solar_share, 1)})\n7-day ${pct(d.renewable_share_7d, 1)} · 30-day ${pct(d.renewable_share_30d, 1)}` })),
+        title: (d) => `${dayFmt.format(d.date)}\nDay ${pct(d.renewable_share, 1)} (wind ${pct(d.wind_share, 1)}, solar ${pct(d.solar_share, 1)})\n7 day ${pct(d.renewable_share_7d, 1)}, 30 day ${pct(d.renewable_share_30d, 1)}` })),
     ],
   }));
   el.replaceChildren(legend([["Daily", css("--axis")], ...keys.map((k) => [k[1], k[2]])]), plot);
   table("table-renew", [...data].reverse(), [
     { key: "date", label: "Day", fmt: (v) => dayFmt.format(v) },
     { key: "renewable_share", label: "Day", fmt: (v) => pct(v, 1), num: true },
-    { key: "renewable_share_7d", label: "7-day", fmt: (v) => pct(v, 1), num: true },
-    { key: "renewable_share_30d", label: "30-day", fmt: (v) => pct(v, 1), num: true },
+    { key: "renewable_share_7d", label: "7 day", fmt: (v) => pct(v, 1), num: true },
+    { key: "renewable_share_30d", label: "30 day", fmt: (v) => pct(v, 1), num: true },
   ]);
 }
 
@@ -329,11 +330,11 @@ function dataQuality(D) {
   const day = dayFmt.format(ymd(rows[0].run_date_mpt));
   if (!failing.length) {
     el.className = "status good";
-    el.innerHTML = `<span class="icon" aria-hidden="true">✓</span><span><strong>Passed:</strong> all ${rows.length} checks passed (${day}).</span>`;
+    el.innerHTML = `<span class="icon" aria-hidden="true">✓</span><span><strong>Passed.</strong> ${rows.length} of ${rows.length} checks clean in the run on ${day}.</span>`;
   } else {
     el.className = "status warn";
     const names = failing.map((r) => `<code>${r.expectation}</code>`).join(", ");
-    el.innerHTML = `<span class="icon" aria-hidden="true">▲</span><span><strong>Warning:</strong> ${nf0.format(failed)} row${failed === 1 ? "" : "s"} flagged by ${names}; ${rows.length - failing.length} of ${rows.length} checks clean (${day}).</span>`;
+    el.innerHTML = `<span class="icon" aria-hidden="true">▲</span><span><strong>Warning.</strong> ${rows.length - failing.length} of ${rows.length} checks clean in the run on ${day}. ${nf0.format(failed)} row${failed === 1 ? "" : "s"} failed ${names}, which only warns, so the rows are kept.</span>`;
   }
   table("table-dq", rows, [
     { key: "table_name", label: "Table" }, { key: "expectation", label: "Check" },
@@ -346,21 +347,24 @@ function tiles(D) {
   const full = D.daily_price.filter((d) => d.settled_hours >= 23);
   const latest = full.at(-1);
   if (latest) {
-    $("hero-value").textContent = price(latest.avg_price);
-    $("hero-sub").textContent = `${dayFmt.format(ymd(latest.date_mpt))} · highest hour ${price(latest.max_price)}`;
+    const day = dayFmt.format(ymd(latest.date_mpt));
+    $("t-day").textContent = price(latest.avg_price);
+    $("t-day-sub").textContent = day;
     $("t-onpeak").textContent = price(latest.on_peak_avg_price);
+    $("t-onpeak-sub").textContent = `Highest hour ${price(latest.max_price)}`;
     const last30 = full.slice(-30);
     $("t-30d").textContent = price(last30.reduce((s, d) => s + d.avg_price, 0) / last30.length);
+    $("t-30d-sub").textContent = `${last30.length} full days`;
   }
   const mix = D.current_mix;
   if (mix.length) {
     const share = (pred) => mix.filter(pred).reduce((s, d) => s + (d.generation_share || 0), 0);
     $("t-renew").textContent = pct(share((d) => d.is_renewable));
-    $("t-renew-sub").textContent = `Wind ${pct(share((d) => d.fuel_name === "Wind"))} · solar ${pct(share((d) => d.fuel_name === "Solar"))}`;
+    $("t-renew-sub").textContent = `Wind ${pct(share((d) => d.fuel_name === "Wind"))}, solar ${pct(share((d) => d.fuel_name === "Solar"))}`;
     $("t-gen").textContent = mw(mix.reduce((s, d) => s + Math.max(d.net_generation_mw || 0, 0), 0));
     $("t-gen-sub").textContent = `Hour starting ${localLabel(mix[0].interval_start_mpt).slice(11)}`;
   }
-  $("updated").textContent = `Data exported ${localFmt.format(new Date(D.meta.generated_at_utc))}`;
+  $("updated").textContent = `Updated ${localFmt.format(new Date(D.meta.generated_at_utc))}`;
 }
 
 // ---------- boot ----------

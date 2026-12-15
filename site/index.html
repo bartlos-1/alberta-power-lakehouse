@@ -3,109 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alberta Power Market · Lakehouse dashboard</title>
-  <meta name="description" content="Alberta electricity pool price, generation mix and price spikes since 2020, served from a Databricks lakehouse built on AESO public data.">
+  <title>Alberta Power Market</title>
+  <meta name="description" content="Alberta electricity pool price and generation since 2020, from AESO public data, processed with a Databricks lakehouse.">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
 <main class="viz-root">
   <header class="page-head">
-    <p class="eyebrow">Databricks lakehouse · AESO public data</p>
     <h1>Alberta Power Market</h1>
-    <p class="lede">
-      Hourly electricity prices and generation in Alberta, collected from the AESO API, processed by a
-      medallion pipeline on Databricks (Auto Loader, Lakeflow, SCD2 star schema) and exported here daily.
-      Prices in $/MWh; times in Alberta local time.
-    </p>
+    <p>Hourly pool price and generation in Alberta from AESO public data, processed with a Databricks lakehouse and updated daily. Prices in $/MWh, Alberta time.</p>
     <p class="links">
-      <a href="https://github.com/bartlos-1/alberta-power-lakehouse">Code on GitHub</a>
-      <span aria-hidden="true">·</span>
+      <a href="https://github.com/bartlos-1/alberta-power-lakehouse">Code</a>
       <a href="https://github.com/bartlos-1/alberta-power-lakehouse/blob/main/docs/architecture.md">Architecture</a>
-      <span aria-hidden="true">·</span>
       <a href="https://github.com/bartlos-1/alberta-power-lakehouse/blob/main/docs/data_model.md">Data model</a>
-      <span aria-hidden="true">·</span>
-      <span id="updated" class="muted">Loading…</span>
+      <span id="updated" class="muted">Loading</span>
     </p>
   </header>
 
   <section class="tiles" aria-label="Headline figures">
-    <div class="tile hero">
-      <div class="tile-label" id="hero-label">Average pool price, latest full day</div>
-      <div class="tile-value" id="hero-value">–</div>
-      <div class="tile-sub" id="hero-sub"></div>
-    </div>
-    <div class="tile"><div class="tile-label">On-peak average, same day</div><div class="tile-value" id="t-onpeak">–</div></div>
-    <div class="tile"><div class="tile-label">Average, last 30 days</div><div class="tile-value" id="t-30d">–</div></div>
-    <div class="tile"><div class="tile-label">Wind, solar and hydro share now</div><div class="tile-value" id="t-renew">–</div><div class="tile-sub" id="t-renew-sub"></div></div>
-    <div class="tile"><div class="tile-label">Generation now</div><div class="tile-value" id="t-gen">–</div><div class="tile-sub" id="t-gen-sub"></div></div>
+    <div class="tile"><div class="tile-label">Average price, latest day</div><div class="tile-value" id="t-day">–</div><div class="tile-sub" id="t-day-sub"></div></div>
+    <div class="tile"><div class="tile-label">On-peak average, latest day</div><div class="tile-value" id="t-onpeak">–</div><div class="tile-sub" id="t-onpeak-sub"></div></div>
+    <div class="tile"><div class="tile-label">Average price, last 30 days</div><div class="tile-value" id="t-30d">–</div><div class="tile-sub" id="t-30d-sub"></div></div>
+    <div class="tile"><div class="tile-label">Wind, solar and hydro share</div><div class="tile-value" id="t-renew">–</div><div class="tile-sub" id="t-renew-sub"></div></div>
+    <div class="tile"><div class="tile-label">Current generation</div><div class="tile-value" id="t-gen">–</div><div class="tile-sub" id="t-gen-sub"></div></div>
   </section>
 
-  <section class="card wide" id="card-monthly">
-    <h2>Seven years of pool price</h2>
-    <p class="sub">Monthly average of settled hourly prices. 2021–2023 were shaped by tight supply and high gas prices; new wind, solar and gas capacity brought prices down from 2024.</p>
+  <section class="card">
+    <div class="card-head"><h2>Monthly average pool price</h2></div>
     <div class="chart" id="chart-monthly"></div>
     <details><summary>Data table</summary><div class="table-wrap" id="table-monthly"></div></details>
   </section>
 
   <div class="grid">
-    <section class="card" id="card-profile">
-      <h2>When power is expensive</h2>
-      <p class="sub">Average price by hour of day and season, all years.</p>
-      <div class="filters" role="group" aria-label="Day type">
-        <button type="button" class="seg" data-daytype="Weekday" aria-pressed="true">Weekdays</button>
-        <button type="button" class="seg" data-daytype="Weekend" aria-pressed="false">Weekends</button>
+    <section class="card">
+      <div class="card-head">
+        <h2>Price by hour of day</h2>
+        <div class="filters" role="group" aria-label="Day type">
+          <button type="button" class="seg" data-daytype="Weekday" aria-pressed="true">Weekdays</button>
+          <button type="button" class="seg" data-daytype="Weekend" aria-pressed="false">Weekends</button>
+        </div>
       </div>
       <div class="chart" id="chart-profile"></div>
       <details><summary>Data table</summary><div class="table-wrap" id="table-profile"></div></details>
     </section>
 
-    <section class="card" id="card-duration">
-      <h2>Price duration curve</h2>
-      <p class="sub">Price exceeded in a given share of the year's hours. A fatter left tail means more scarcity pricing.</p>
+    <section class="card">
+      <div class="card-head"><h2>Price duration curve</h2></div>
       <div class="chart" id="chart-duration"></div>
       <details><summary>Data table</summary><div class="table-wrap" id="table-duration"></div></details>
     </section>
 
-    <section class="card" id="card-spikes">
-      <h2>Price spike episodes</h2>
-      <p class="sub">Runs of consecutive hours at or above the 99th-percentile price (<span id="p99">–</span>), per year.</p>
+    <section class="card">
+      <div class="card-head"><h2>Price spikes per year</h2></div>
+      <p class="sub">Consecutive hours at or above the 99th percentile price (<span id="p99">–</span>)</p>
       <div class="chart" id="chart-spikes"></div>
-      <details open><summary>Longest episodes</summary><div class="table-wrap" id="table-spikes"></div></details>
+      <details><summary>Longest spikes</summary><div class="table-wrap" id="table-spikes"></div></details>
     </section>
 
-    <section class="card" id="card-mix">
-      <h2>Generation right now</h2>
-      <p class="sub" id="mix-sub">Average output by fuel in the latest hour.</p>
+    <section class="card">
+      <div class="card-head"><h2>Generation by fuel, latest hour</h2></div>
+      <p class="sub" id="mix-sub">&nbsp;</p>
       <div class="chart" id="chart-mix"></div>
       <details><summary>Data table</summary><div class="table-wrap" id="table-mix"></div></details>
     </section>
 
-    <section class="card" id="card-band">
-      <h2>What runs when prices are high</h2>
-      <p class="sub">Share of generation by fuel in the most expensive 5% of hours vs all other hours.</p>
+    <section class="card">
+      <div class="card-head"><h2>Generation share in high-price hours</h2></div>
+      <p class="sub">Most expensive 5% of hours compared with all other hours</p>
       <div class="chart" id="chart-band"></div>
       <details><summary>Data table</summary><div class="table-wrap" id="table-band"></div></details>
     </section>
 
-    <section class="card" id="card-renew">
-      <h2>Renewable share of generation</h2>
-      <p class="sub">Daily wind, solar and hydro share with 7- and 30-day rolling averages.</p>
+    <section class="card">
+      <div class="card-head"><h2>Renewable share of generation</h2></div>
+      <p class="sub">Wind, solar and hydro, with 7 and 30 day averages</p>
       <div class="chart" id="chart-renew"></div>
       <details><summary>Data table</summary><div class="table-wrap" id="table-renew"></div></details>
     </section>
   </div>
 
-  <section class="card wide" id="card-dq">
-    <h2>Data quality</h2>
-    <p class="sub">Expectation results from the latest pipeline run. Rows failing a key check are dropped; range checks only warn and keep the row.</p>
+  <section class="card">
+    <div class="card-head"><h2>Data quality</h2></div>
     <p class="status" id="dq-status"></p>
     <details><summary>All checks</summary><div class="table-wrap" id="table-dq"></div></details>
   </section>
 
-  <footer class="page-foot muted">
+  <footer class="page-foot">
     Data: <a href="https://www.aeso.ca">Alberta Electric System Operator</a> public API. Not affiliated with AESO.
-    Pool prices before settlement are excluded. Built by Yurii Bezborodov.
   </footer>
 </main>
 </body>
