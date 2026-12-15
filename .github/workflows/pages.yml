@@ -1,0 +1,51 @@
+name: Dashboard site
+
+# Exports gold-layer aggregates to JSON and publishes the static dashboard on GitHub
+# Pages. Runs daily after the morning ingest + refresh, and whenever the site changes.
+on:
+  schedule:
+    - cron: "0 10 * * *"   # 03:00/04:00 Alberta, after the 08:00 UTC ingest and hourly refresh
+  push:
+    branches: [main]
+    paths: ["site/**", "src/aeso_lakehouse/export/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install .
+      - name: Export gold aggregates
+        run: aeso-export-site --out site/data --catalog workspace --schema gold
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

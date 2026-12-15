@@ -23,6 +23,7 @@ dev = [
 
 [project.scripts]
 aeso-extract = "aeso_lakehouse.extract.cli:main"
+aeso-export-site = "aeso_lakehouse.export.site_data:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

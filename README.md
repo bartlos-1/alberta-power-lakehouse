@@ -7,6 +7,8 @@ project lands the data incrementally, validates it, models it as a star schema w
 history, and serves it in an AI/BI dashboard. Everything is defined as code and deployed with
 Databricks Asset Bundles and GitHub Actions.
 
+**Live dashboard: https://bartlos-1.github.io/alberta-power-lakehouse/** (refreshed daily from the gold layer)
+
 > **Status:** the extractor has been verified against the live AESO API, and real responses are
 > kept as contract-test fixtures. Deployment to Databricks is in progress
 > (see [docs/setup.md](docs/setup.md)).
@@ -21,6 +23,7 @@ flowchart LR
     D -->|materialized views| E[Gold<br/>star schema]
     E --> F[Analysis views]
     F --> G[AI/BI dashboard]
+    F -->|daily export<br/>GitHub Actions| P[Public dashboard<br/>GitHub Pages]
     C -. event log .-> H[DQ summary]
     H --> G
 ```
@@ -60,9 +63,11 @@ src/pipeline/               Lakeflow Declarative Pipeline: bronze.py, silver.py,
 src/sql/analysis/           analysis views (rebuilt by the job after each refresh)
 src/sql/setup/              grants and schema comments
 src/jobs/                   job notebooks: SQL runner, data quality summary
-dashboards/                 AI/BI dashboard definition
+dashboards/                 AI/BI dashboard definition (inside Databricks)
+src/aeso_lakehouse/export   daily export of gold aggregates to JSON for the public site
+site/                       public static dashboard (Observable Plot), deployed to GitHub Pages
 tests/                      extractor unit tests, parser tests and gold SQL tests on local Spark
-.github/workflows/          CI, deploy, ingest (15-min snapshot, daily), manual backfill
+.github/workflows/          CI, deploy, ingest (15-min snapshot, daily), manual backfill, Pages site
 ```
 
 ## Running it
@@ -70,7 +75,7 @@ tests/                      extractor unit tests, parser tests and gold SQL test
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"          # needs Java 11+ for the local Spark tests
-pytest                           # 44 tests: extractor, parsers, live-API contract, every gold model and view
+pytest                           # 48 tests: extractor, parsers, live-API contract, gold SQL, site export
 aeso-extract --local-dir ./landing snapshot   # try the extractor without Databricks
 ```
 

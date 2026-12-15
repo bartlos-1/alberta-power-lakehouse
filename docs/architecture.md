@@ -27,6 +27,12 @@
 7. **Dashboard** (`dashboards/alberta_power.lvdash.json`). The AI/BI dashboard is deployed with the
    bundle and reads the analysis views.
 
+8. **Public site** (`site/`, `.github/workflows/pages.yml`). Once a day, GitHub Actions runs
+   `aeso-export-site`, which queries the gold analysis views on the SQL warehouse and writes about 12
+   small JSON files. It then publishes `site/` to GitHub Pages. Visitors load static files only: no
+   login, no credentials in the browser, and no warehouse compute per visit. That matters because a
+   Free Edition dashboard can't be shared with people outside the account.
+
 ## Environments
 
 | | dev | prod |
