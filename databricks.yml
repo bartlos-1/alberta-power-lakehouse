@@ -1,0 +1,37 @@
+# Databricks Asset Bundle: everything in the workspace (schemas, pipeline, job,
+# dashboard) is defined here and deployed with `databricks bundle deploy -t <target>`.
+bundle:
+  name: alberta-power-lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog (Free Edition workspaces come with `workspace`)
+    default: workspace
+  schema_prefix:
+    description: Optional extra prefix for the bronze/silver/gold schemas
+    default: ""
+  landing_path:
+    description: UC Volume the GitHub Actions extractor writes to (shared by all targets, read-only here)
+    default: /Volumes/workspace/raw/landing
+  refresh_cron:
+    description: Quartz schedule of the refresh job (Alberta time)
+    default: "0 20 * * * ?"  # every hour at :20, after the :15 snapshot lands
+  warehouse_id:
+    description: SQL warehouse used by the dashboard
+    lookup:
+      warehouse: Serverless Starter Warehouse
+
+targets:
+  dev:
+    # Development mode prefixes resource names with [dev <user>], schemas with dev_<user>_,
+    # and pauses schedules, so dev never collides with prod.
+    mode: development
+    default: true
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}

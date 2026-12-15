@@ -1,0 +1,42 @@
+{
+ "timestamp": "2024-11-03 15:05:12.000+0000",
+ "responseCode": "200",
+ "return": {
+  "last_updated_datetime_utc": "2024-11-03 15:05",
+  "last_updated_datetime_mpt": "2024-11-03 08:05",
+  "asset_list": [
+   {
+    "asset": "EC04",
+    "fuel_type": "GAS",
+    "sub_fuel_type": "COMBINED_CYCLE",
+    "maximum_capability": 873,
+    "net_generation": 790,
+    "dispatched_contingency_reserve": 0
+   },
+   {
+    "asset": "WHT1",
+    "fuel_type": "WIND",
+    "sub_fuel_type": "",
+    "maximum_capability": 202,
+    "net_generation": 118,
+    "dispatched_contingency_reserve": 0
+   },
+   {
+    "asset": "TVS1",
+    "fuel_type": "SOLAR",
+    "sub_fuel_type": "",
+    "maximum_capability": 465,
+    "net_generation": 95,
+    "dispatched_contingency_reserve": 0
+   },
+   {
+    "asset": "SUM1",
+    "fuel_type": "ENERGY STORAGE",
+    "sub_fuel_type": "",
+    "maximum_capability": 20,
+    "net_generation": -12,
+    "dispatched_contingency_reserve": 0
+   }
+  ]
+ }
+}

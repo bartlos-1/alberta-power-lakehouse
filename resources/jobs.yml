@@ -1,0 +1,48 @@
+resources:
+  jobs:
+    refresh:
+      name: alberta-power-refresh
+      description: Refresh bronze -> silver -> gold, rebuild analysis views, publish the data quality summary.
+      schedule:
+        quartz_cron_expression: ${var.refresh_cron}
+        timezone_id: America/Edmonton
+      max_concurrent_runs: 1
+      parameters:
+        - name: aeso_catalog
+          default: ${var.catalog}
+        - name: aeso_bronze_schema
+          default: ${resources.schemas.bronze.name}
+        - name: aeso_silver_schema
+          default: ${resources.schemas.silver.name}
+        - name: aeso_gold_schema
+          default: ${resources.schemas.gold.name}
+      tasks:
+        - task_key: pipeline_refresh
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.lakehouse.id}
+
+        - task_key: analysis_views
+          depends_on:
+            - task_key: pipeline_refresh
+          notebook_task:
+            notebook_path: ../src/jobs/run_sql.py
+            base_parameters:
+              sql_dir: ../sql/analysis
+
+        - task_key: data_quality_summary
+          depends_on:
+            - task_key: pipeline_refresh
+          notebook_task:
+            notebook_path: ../src/jobs/dq_summary.py
+            base_parameters:
+              pipeline_id: ${resources.pipelines.lakehouse.id}
+
+        - task_key: grants
+          depends_on:
+            - task_key: analysis_views
+          notebook_task:
+            notebook_path: ../src/jobs/run_sql.py
+            base_parameters:
+              sql_dir: ../sql/setup
+              # Free Edition users may not own the catalog; a failed GRANT should not fail the run.
+              continue_on_error: "true"

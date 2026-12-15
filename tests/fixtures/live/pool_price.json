@@ -1,0 +1,64 @@
+{
+ "responseCode": "200",
+ "return": {
+  "Pool Price Report": [
+   {
+    "begin_datetime_mpt": "2026-12-14 00:00",
+    "begin_datetime_utc": "2026-12-14 06:00",
+    "forecast_pool_price": "17.85",
+    "pool_price": "18.85",
+    "rolling_30day_avg": "30.30"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-14 01:00",
+    "begin_datetime_utc": "2026-12-14 07:00",
+    "forecast_pool_price": "18.77",
+    "pool_price": "19.98",
+    "rolling_30day_avg": "30.29"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-14 02:00",
+    "begin_datetime_utc": "2026-12-14 08:00",
+    "forecast_pool_price": "18.82",
+    "pool_price": "19.56",
+    "rolling_30day_avg": "30.30"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-14 03:00",
+    "begin_datetime_utc": "2026-12-14 09:00",
+    "forecast_pool_price": "20.00",
+    "pool_price": "21.42",
+    "rolling_30day_avg": "30.30"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-14 04:00",
+    "begin_datetime_utc": "2026-12-14 10:00",
+    "forecast_pool_price": "24.39",
+    "pool_price": "24.41",
+    "rolling_30day_avg": "30.31"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-14 05:00",
+    "begin_datetime_utc": "2026-12-14 11:00",
+    "forecast_pool_price": "27.19",
+    "pool_price": "28.51",
+    "rolling_30day_avg": "30.33"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-15 14:00",
+    "begin_datetime_utc": "2026-12-15 20:00",
+    "forecast_pool_price": "16.82",
+    "pool_price": "",
+    "rolling_30day_avg": ""
+   },
+   {
+    "begin_datetime_mpt": "2026-12-15 15:00",
+    "begin_datetime_utc": "2026-12-15 21:00",
+    "forecast_pool_price": "16.82",
+    "pool_price": "",
+    "rolling_30day_avg": ""
+   }
+  ]
+ },
+ "timestamp": "2026-12-15 19:43:56.391+0000"
+}

@@ -1,0 +1,44 @@
+{
+ "responseCode": "200",
+ "return": {
+  "Actual Forecast Report": [
+   {
+    "alberta_internal_load": "10696",
+    "begin_datetime_mpt": "2026-12-14 00:00",
+    "begin_datetime_utc": "2026-12-14 06:00",
+    "forecast_alberta_internal_load": "10743"
+   },
+   {
+    "alberta_internal_load": "10632",
+    "begin_datetime_mpt": "2026-12-14 01:00",
+    "begin_datetime_utc": "2026-12-14 07:00",
+    "forecast_alberta_internal_load": "10591"
+   },
+   {
+    "alberta_internal_load": "10577",
+    "begin_datetime_mpt": "2026-12-14 02:00",
+    "begin_datetime_utc": "2026-12-14 08:00",
+    "forecast_alberta_internal_load": "10563"
+   },
+   {
+    "alberta_internal_load": "10569",
+    "begin_datetime_mpt": "2026-12-14 03:00",
+    "begin_datetime_utc": "2026-12-14 09:00",
+    "forecast_alberta_internal_load": "10571"
+   },
+   {
+    "alberta_internal_load": "",
+    "begin_datetime_mpt": "2026-12-15 22:00",
+    "begin_datetime_utc": "2026-12-16 04:00",
+    "forecast_alberta_internal_load": "11286"
+   },
+   {
+    "alberta_internal_load": "",
+    "begin_datetime_mpt": "2026-12-15 23:00",
+    "begin_datetime_utc": "2026-12-16 05:00",
+    "forecast_alberta_internal_load": "10971"
+   }
+  ]
+ },
+ "timestamp": "2026-12-15 19:40:32.856+0000"
+}

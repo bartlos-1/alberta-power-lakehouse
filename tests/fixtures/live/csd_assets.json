@@ -1,0 +1,66 @@
+{
+ "responseCode": "200",
+ "return": {
+  "asset_list": [
+   {
+    "asset": "ACD1",
+    "dispatched_contingency_reserve": 0,
+    "fuel_type": "SOLAR",
+    "maximum_capability": 140,
+    "net_generation": 14,
+    "sub_fuel_type": ""
+   },
+   {
+    "asset": "AFG1",
+    "dispatched_contingency_reserve": 0,
+    "fuel_type": "OTHER",
+    "maximum_capability": 131,
+    "net_generation": 67,
+    "sub_fuel_type": ""
+   },
+   {
+    "asset": "AKE1",
+    "dispatched_contingency_reserve": 0,
+    "fuel_type": "WIND",
+    "maximum_capability": 73,
+    "net_generation": 40,
+    "sub_fuel_type": ""
+   },
+   {
+    "asset": "ALP1",
+    "dispatched_contingency_reserve": 0,
+    "fuel_type": "GAS",
+    "maximum_capability": 7,
+    "net_generation": 0,
+    "sub_fuel_type": "SIMPLE_CYCLE"
+   },
+   {
+    "asset": "ALP2",
+    "dispatched_contingency_reserve": 0,
+    "fuel_type": "GAS",
+    "maximum_capability": 10,
+    "net_generation": 0,
+    "sub_fuel_type": "SIMPLE_CYCLE"
+   },
+   {
+    "asset": "ALS1",
+    "dispatched_contingency_reserve": 16,
+    "fuel_type": "GAS",
+    "maximum_capability": 106,
+    "net_generation": 59,
+    "sub_fuel_type": "COGENERATION"
+   },
+   {
+    "asset": "ANC1",
+    "dispatched_contingency_reserve": 0,
+    "fuel_type": "GAS",
+    "maximum_capability": 63,
+    "net_generation": 0,
+    "sub_fuel_type": "SIMPLE_CYCLE"
+   }
+  ],
+  "last_updated_datetime_mpt": "2026-12-15 13:43",
+  "last_updated_datetime_utc": "2026-12-15 19:43"
+ },
+ "timestamp": "2026-12-15 19:43:55.937+0000"
+}

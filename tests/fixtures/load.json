@@ -1,0 +1,5 @@
+{"timestamp":"2024-11-03 10:00:00.000+0000","responseCode":"200","return":{"Actual Forecast Report":[
+{"begin_datetime_utc":"2024-11-03 06:00","begin_datetime_mpt":"2024-11-03 00:00","alberta_internal_load":"9812","forecast_alberta_internal_load":"9750"},
+{"begin_datetime_utc":"2024-11-03 07:00","begin_datetime_mpt":"2024-11-03 01:00","alberta_internal_load":"9640","forecast_alberta_internal_load":"9700"},
+{"begin_datetime_utc":"2024-11-03 08:00","begin_datetime_mpt":"2024-11-03 01:00","alberta_internal_load":"","forecast_alberta_internal_load":"9580"}
+]}}

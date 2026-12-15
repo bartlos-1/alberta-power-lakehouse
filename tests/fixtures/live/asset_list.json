@@ -1,0 +1,146 @@
+{
+ "responseCode": "200",
+ "return": [
+  {
+   "asset_ID": "101A",
+   "asset_incl_storage_flag": "",
+   "asset_name": "101A 1016 SR #1",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Retired",
+   "pool_participant_ID": "TPI",
+   "pool_participant_name": "Kinder Morgan Canada Inc."
+  },
+  {
+   "asset_ID": "101U",
+   "asset_incl_storage_flag": "",
+   "asset_name": "101U 1016 SR #2",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Retired",
+   "pool_participant_ID": "TPI",
+   "pool_participant_name": "Kinder Morgan Canada Inc."
+  },
+  {
+   "asset_ID": "1E1A",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E1A ENEP Ret #1",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENEP",
+   "pool_participant_name": "Encor by EPCOR"
+  },
+  {
+   "asset_ID": "1E1C",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E1C ENEP Ret #7",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENEP",
+   "pool_participant_name": "Encor by EPCOR"
+  },
+  {
+   "asset_ID": "1E1E",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E1E ENEP Ret #4",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENEP",
+   "pool_participant_name": "Encor by EPCOR"
+  },
+  {
+   "asset_ID": "1E1F",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E1F ENEP Ret #9",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Retired",
+   "pool_participant_ID": "ENEP",
+   "pool_participant_name": "Encor by EPCOR"
+  },
+  {
+   "asset_ID": "1E1L",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E1L ENEP Ret #3",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENEP",
+   "pool_participant_name": "Encor by EPCOR"
+  },
+  {
+   "asset_ID": "1E1P",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E1P ENEP Ret #10",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENEP",
+   "pool_participant_name": "Encor by EPCOR"
+  },
+  {
+   "asset_ID": "1E1R",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E1R ENEP Ret #8",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENEP",
+   "pool_participant_name": "Encor by EPCOR"
+  },
+  {
+   "asset_ID": "1E1U",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E1U ENEP Ret #2",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENEP",
+   "pool_participant_name": "Encor by EPCOR"
+  },
+  {
+   "asset_ID": "1E1X",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E1X ENEP Ret #6",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENEP",
+   "pool_participant_name": "Encor by EPCOR"
+  },
+  {
+   "asset_ID": "1E2A",
+   "asset_incl_storage_flag": "",
+   "asset_name": "1E2A ENE2 Ret #1",
+   "asset_type": "SINK",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENE2",
+   "pool_participant_name": "Encor by EPCOR 2"
+  },
+  {
+   "asset_ID": "NX01",
+   "asset_incl_storage_flag": "",
+   "asset_name": "NX01 Nexen Inc #1",
+   "asset_type": "SOURCE",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "CCMC",
+   "pool_participant_name": "CNOOC Marketing Canada"
+  },
+  {
+   "asset_ID": "NX01",
+   "asset_incl_storage_flag": "",
+   "asset_name": "NX01 Nexen Inc #1",
+   "asset_type": "SOURCE",
+   "net_to_grid_asset_flag": "",
+   "operating_status": "Active",
+   "pool_participant_ID": "ENBL",
+   "pool_participant_name": "ENMAX Balzac LP"
+  }
+ ],
+ "timestamp": "2026-12-15 19:33:50.477+0000"
+}

@@ -1,0 +1,90 @@
+{
+ "responseCode": "200",
+ "return": {
+  "alberta_internal_load": 11645,
+  "contingency_reserve_required": 555,
+  "dispatched_contigency_reserve_total": 567,
+  "dispatched_contingency_reserve_gen": 494,
+  "dispatched_contingency_reserve_other": 73,
+  "effective_datetime_mpt": "2026-12-15 13:43",
+  "effective_datetime_utc": "2026-12-15 19:43",
+  "ffr_armed_dispatch": 0,
+  "ffr_offered_volume": 64,
+  "generation_data_list": [
+   {
+    "aggregated_dispatched_contingency_reserve": 16,
+    "aggregated_maximum_capability": 6125,
+    "aggregated_net_generation": 4909,
+    "fuel_type": "COGENERATION"
+   },
+   {
+    "aggregated_dispatched_contingency_reserve": 0,
+    "aggregated_maximum_capability": 3974,
+    "aggregated_net_generation": 2521,
+    "fuel_type": "COMBINED CYCLE"
+   },
+   {
+    "aggregated_dispatched_contingency_reserve": 160,
+    "aggregated_maximum_capability": 270,
+    "aggregated_net_generation": 0,
+    "fuel_type": "ENERGY STORAGE"
+   },
+   {
+    "aggregated_dispatched_contingency_reserve": 0,
+    "aggregated_maximum_capability": 3078,
+    "aggregated_net_generation": 320,
+    "fuel_type": "GAS FIRED STEAM"
+   },
+   {
+    "aggregated_dispatched_contingency_reserve": 292,
+    "aggregated_maximum_capability": 896,
+    "aggregated_net_generation": 189,
+    "fuel_type": "HYDRO"
+   },
+   {
+    "aggregated_dispatched_contingency_reserve": 10,
+    "aggregated_maximum_capability": 485,
+    "aggregated_net_generation": 256,
+    "fuel_type": "OTHER"
+   },
+   {
+    "aggregated_dispatched_contingency_reserve": 16,
+    "aggregated_maximum_capability": 1014,
+    "aggregated_net_generation": 103,
+    "fuel_type": "SIMPLE CYCLE"
+   },
+   {
+    "aggregated_dispatched_contingency_reserve": 0,
+    "aggregated_maximum_capability": 1892,
+    "aggregated_net_generation": 207,
+    "fuel_type": "SOLAR"
+   },
+   {
+    "aggregated_dispatched_contingency_reserve": 0,
+    "aggregated_maximum_capability": 5684,
+    "aggregated_net_generation": 4096,
+    "fuel_type": "WIND"
+   }
+  ],
+  "interchange_list": [
+   {
+    "actual_flow": 977,
+    "path": "British Columbia"
+   },
+   {
+    "actual_flow": -66,
+    "path": "Montana"
+   },
+   {
+    "actual_flow": 45,
+    "path": "Saskatchewan"
+   }
+  ],
+  "long_lead_time_volume": 950,
+  "net_actual_interchange": 956,
+  "net_to_grid_generation": 9724,
+  "total_max_generation_capability": 23418,
+  "total_net_generation": 12601
+ },
+ "timestamp": "2026-12-15 19:43:45.673+0000"
+}

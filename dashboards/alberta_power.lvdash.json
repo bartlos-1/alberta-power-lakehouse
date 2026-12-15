@@ -1,0 +1,759 @@
+{
+  "datasets": [
+    {
+      "name": "daily_price",
+      "displayName": "Daily price",
+      "queryLines": [
+        "SELECT * FROM v_daily_price_summary ORDER BY date_mpt"
+      ]
+    },
+    {
+      "name": "latest_day",
+      "displayName": "Latest day",
+      "queryLines": [
+        "SELECT * FROM v_daily_price_summary ORDER BY date_mpt DESC LIMIT 1"
+      ]
+    },
+    {
+      "name": "fuel_band",
+      "displayName": "Fuel mix by price band",
+      "queryLines": [
+        "SELECT * FROM v_fuel_mix_by_price_band"
+      ]
+    },
+    {
+      "name": "hourly_profile",
+      "displayName": "Hourly price profile",
+      "queryLines": [
+        "SELECT * FROM v_hourly_price_profile WHERE day_type = 'Weekday'"
+      ]
+    },
+    {
+      "name": "renewables",
+      "displayName": "Renewables trend",
+      "queryLines": [
+        "SELECT * FROM v_renewables_trend ORDER BY date_mpt"
+      ]
+    },
+    {
+      "name": "duration",
+      "displayName": "Price duration curve",
+      "queryLines": [
+        "SELECT * FROM v_price_duration_curve ORDER BY year, pct_of_hours"
+      ]
+    },
+    {
+      "name": "spikes",
+      "displayName": "Price spike episodes",
+      "queryLines": [
+        "SELECT * FROM v_price_spikes ORDER BY peak_price DESC LIMIT 50"
+      ]
+    },
+    {
+      "name": "load_acc",
+      "displayName": "Load forecast accuracy",
+      "queryLines": [
+        "SELECT * FROM v_load_forecast_accuracy"
+      ]
+    },
+    {
+      "name": "dq",
+      "displayName": "Data quality",
+      "queryLines": [
+        "SELECT * FROM dq_daily_summary WHERE run_date_mpt >= current_date() - INTERVAL 14 DAYS ORDER BY run_date_mpt DESC, failed_records DESC"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Alberta Power Market\nAESO pool price, load and generation mix. Data: AESO public API, refreshed hourly. Prices in $/MWh, Alberta time."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_avg",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "latest_day",
+                  "fields": [
+                    {
+                      "name": "avg_price",
+                      "expression": "`avg_price`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg_price",
+                  "displayName": "Latest day avg price"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Latest day avg price"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_onpeak",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "latest_day",
+                  "fields": [
+                    {
+                      "name": "on_peak_avg_price",
+                      "expression": "`on_peak_avg_price`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "on_peak_avg_price",
+                  "displayName": "Latest day on-peak avg"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Latest day on-peak avg"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_max",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "latest_day",
+                  "fields": [
+                    {
+                      "name": "max_price",
+                      "expression": "`max_price`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max_price",
+                  "displayName": "Latest day max price"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Latest day max price"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "daily_price_line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "daily_price",
+                  "fields": [
+                    {
+                      "name": "date_mpt",
+                      "expression": "`date_mpt`"
+                    },
+                    {
+                      "name": "avg_price",
+                      "expression": "`avg_price`"
+                    },
+                    {
+                      "name": "on_peak_avg_price",
+                      "expression": "`on_peak_avg_price`"
+                    },
+                    {
+                      "name": "off_peak_avg_price",
+                      "expression": "`off_peak_avg_price`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "date_mpt",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "date_mpt"
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "avg_price",
+                      "displayName": "avg_price"
+                    },
+                    {
+                      "fieldName": "on_peak_avg_price",
+                      "displayName": "on_peak_avg_price"
+                    },
+                    {
+                      "fieldName": "off_peak_avg_price",
+                      "displayName": "off_peak_avg_price"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Daily average pool price"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "hourly_profile_line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "hourly_profile",
+                  "fields": [
+                    {
+                      "name": "hour_ending",
+                      "expression": "`hour_ending`"
+                    },
+                    {
+                      "name": "avg_price",
+                      "expression": "`avg_price`"
+                    },
+                    {
+                      "name": "season",
+                      "expression": "`season`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "hour_ending",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "hour_ending"
+                },
+                "y": {
+                  "fieldName": "avg_price",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "avg_price"
+                },
+                "color": {
+                  "fieldName": "season",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "season"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Weekday price by hour ending and season"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "duration_line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "duration",
+                  "fields": [
+                    {
+                      "name": "pct_of_hours",
+                      "expression": "`pct_of_hours`"
+                    },
+                    {
+                      "name": "price_exceeded",
+                      "expression": "`price_exceeded`"
+                    },
+                    {
+                      "name": "year",
+                      "expression": "`year`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "pct_of_hours",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "pct_of_hours"
+                },
+                "y": {
+                  "fieldName": "price_exceeded",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "price_exceeded"
+                },
+                "color": {
+                  "fieldName": "year",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "year"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Price duration curve (% of hours a price is exceeded)"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "fuel_band_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fuel_band",
+                  "fields": [
+                    {
+                      "name": "fuel_name",
+                      "expression": "`fuel_name`"
+                    },
+                    {
+                      "name": "avg_generation_share",
+                      "expression": "`avg_generation_share`"
+                    },
+                    {
+                      "name": "price_band",
+                      "expression": "`price_band`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "fuel_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "fuel_name"
+                },
+                "y": {
+                  "fieldName": "avg_generation_share",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "avg_generation_share"
+                },
+                "color": {
+                  "fieldName": "price_band",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "price_band"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Generation share: top-5% price hours vs other hours"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "renewables_line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "renewables",
+                  "fields": [
+                    {
+                      "name": "date_mpt",
+                      "expression": "`date_mpt`"
+                    },
+                    {
+                      "name": "renewable_share_7d",
+                      "expression": "`renewable_share_7d`"
+                    },
+                    {
+                      "name": "renewable_share_30d",
+                      "expression": "`renewable_share_30d`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "date_mpt",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "date_mpt"
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "renewable_share_7d",
+                      "displayName": "renewable_share_7d"
+                    },
+                    {
+                      "fieldName": "renewable_share_30d",
+                      "displayName": "renewable_share_30d"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Renewable share of generation (rolling)"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 17,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "spikes_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "spikes",
+                  "fields": [
+                    {
+                      "name": "episode_start_mpt",
+                      "expression": "`episode_start_mpt`"
+                    },
+                    {
+                      "name": "duration_hours",
+                      "expression": "`duration_hours`"
+                    },
+                    {
+                      "name": "peak_price",
+                      "expression": "`peak_price`"
+                    },
+                    {
+                      "name": "avg_price",
+                      "expression": "`avg_price`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "episode_start_mpt",
+                    "displayName": "episode_start_mpt"
+                  },
+                  {
+                    "fieldName": "duration_hours",
+                    "displayName": "duration_hours"
+                  },
+                  {
+                    "fieldName": "peak_price",
+                    "displayName": "peak_price"
+                  },
+                  {
+                    "fieldName": "avg_price",
+                    "displayName": "avg_price"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Largest price spike episodes (>= P99)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 23,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "load_acc_line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "load_acc",
+                  "fields": [
+                    {
+                      "name": "hour_ending",
+                      "expression": "`hour_ending`"
+                    },
+                    {
+                      "name": "mape_pct",
+                      "expression": "`mape_pct`"
+                    },
+                    {
+                      "name": "season",
+                      "expression": "`season`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "hour_ending",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "hour_ending"
+                },
+                "y": {
+                  "fieldName": "mape_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "mape_pct"
+                },
+                "color": {
+                  "fieldName": "season",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "season"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "AESO load forecast MAPE by hour"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 23,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "dq_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "dq",
+                  "fields": [
+                    {
+                      "name": "run_date_mpt",
+                      "expression": "`run_date_mpt`"
+                    },
+                    {
+                      "name": "table_name",
+                      "expression": "`table_name`"
+                    },
+                    {
+                      "name": "expectation",
+                      "expression": "`expectation`"
+                    },
+                    {
+                      "name": "passed_records",
+                      "expression": "`passed_records`"
+                    },
+                    {
+                      "name": "failed_records",
+                      "expression": "`failed_records`"
+                    },
+                    {
+                      "name": "failure_rate",
+                      "expression": "`failure_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "run_date_mpt",
+                    "displayName": "run_date_mpt"
+                  },
+                  {
+                    "fieldName": "table_name",
+                    "displayName": "table_name"
+                  },
+                  {
+                    "fieldName": "expectation",
+                    "displayName": "expectation"
+                  },
+                  {
+                    "fieldName": "passed_records",
+                    "displayName": "passed_records"
+                  },
+                  {
+                    "fieldName": "failed_records",
+                    "displayName": "failed_records"
+                  },
+                  {
+                    "fieldName": "failure_rate",
+                    "displayName": "failure_rate"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Data quality (last 14 days)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 30,
+            "width": 6,
+            "height": 7
+          }
+        }
+      ]
+    }
+  ]
+}

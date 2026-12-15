@@ -1,0 +1,6 @@
+{"timestamp":"2024-11-03 10:00:00.000+0000","responseCode":"200","return":{"Pool Price Report":[
+{"begin_datetime_utc":"2024-11-03 06:00","begin_datetime_mpt":"2024-11-03 00:00","pool_price":"41.27","forecast_pool_price":"40.10","rolling_30day_avg":"63.85"},
+{"begin_datetime_utc":"2024-11-03 07:00","begin_datetime_mpt":"2024-11-03 01:00","pool_price":"38.02","forecast_pool_price":"39.50","rolling_30day_avg":"63.80"},
+{"begin_datetime_utc":"2024-11-03 08:00","begin_datetime_mpt":"2024-11-03 01:00","pool_price":"36.90","forecast_pool_price":"37.00","rolling_30day_avg":"63.74"},
+{"begin_datetime_utc":"2024-11-03 09:00","begin_datetime_mpt":"2024-11-03 02:00","pool_price":"","forecast_pool_price":"35.25","rolling_30day_avg":""}
+]}}

@@ -1,0 +1,40 @@
+{
+ "timestamp": "2024-11-03 10:00:00.000+0000",
+ "responseCode": "200",
+ "return": {
+  "System Marginal Price Report": [
+   {
+    "begin_datetime_utc": "2024-11-03 06:00",
+    "end_datetime_utc": "2024-11-03 06:17",
+    "begin_datetime_mpt": "2024-11-03 00:00",
+    "end_datetime_mpt": "2024-11-03 00:17",
+    "system_marginal_price": "40.00",
+    "volume": "75"
+   },
+   {
+    "begin_datetime_utc": "2024-11-03 06:17",
+    "end_datetime_utc": "2024-11-03 07:00",
+    "begin_datetime_mpt": "2024-11-03 00:17",
+    "end_datetime_mpt": "2024-11-03 01:00",
+    "system_marginal_price": "41.75",
+    "volume": "112"
+   },
+   {
+    "begin_datetime_utc": "2024-11-03 07:00",
+    "end_datetime_utc": "2024-11-03 08:00",
+    "begin_datetime_mpt": "2024-11-03 01:00",
+    "end_datetime_mpt": "2024-11-03 01:00",
+    "system_marginal_price": "38.02",
+    "volume": "90"
+   },
+   {
+    "begin_datetime_utc": "2024-11-03 08:00",
+    "end_datetime_utc": "2024-11-04 06:59",
+    "begin_datetime_mpt": "2024-11-03 01:00",
+    "end_datetime_mpt": "2024-11-03 23:59",
+    "system_marginal_price": "50.00",
+    "volume": "60"
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+name: Backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: Range dataset to backfill
+        type: choice
+        options: [pool_price, smp, load]
+      start:
+        description: Start date (YYYY-MM-DD)
+        default: "2020-01-01"
+      end:
+        description: End date (YYYY-MM-DD, inclusive)
+        required: true
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      AESO_API_KEY: ${{ secrets.AESO_API_KEY }}
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DATASET: ${{ inputs.dataset }}
+      START: ${{ inputs.start }}
+      END: ${{ inputs.end }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install .
+      - run: aeso-extract backfill --dataset "$DATASET" --start "$START" --end "$END"

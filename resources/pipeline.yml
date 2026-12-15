@@ -1,0 +1,20 @@
+resources:
+  pipelines:
+    lakehouse:
+      name: alberta-power-lakehouse
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.silver.name}  # default schema; bronze/gold use fully qualified names
+      serverless: true
+      continuous: false  # triggered by the refresh job (Free Edition quota friendly)
+      channel: CURRENT
+      root_path: ../src  # added to sys.path, so the pipeline can `import aeso_lakehouse`
+      libraries:
+        - glob:
+            include: ../src/pipeline/**
+      configuration:
+        spark.sql.session.timeZone: UTC
+        aeso_catalog: ${var.catalog}
+        aeso_bronze_schema: ${resources.schemas.bronze.name}
+        aeso_silver_schema: ${resources.schemas.silver.name}
+        aeso_gold_schema: ${resources.schemas.gold.name}
+        aeso_landing_path: ${var.landing_path}

@@ -1,0 +1,56 @@
+{
+ "responseCode": "200",
+ "return": {
+  "System Marginal Price Report": [
+   {
+    "begin_datetime_mpt": "2026-12-15 13:32",
+    "begin_datetime_utc": "2026-12-15 19:32",
+    "end_datetime_mpt": "2026-12-15 23:59",
+    "end_datetime_utc": "2026-12-16 05:59",
+    "system_marginal_price": "17.24",
+    "volume": "50"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-15 13:17",
+    "begin_datetime_utc": "2026-12-15 19:17",
+    "end_datetime_mpt": "2026-12-15 13:32",
+    "end_datetime_utc": "2026-12-15 19:32",
+    "system_marginal_price": "17.59",
+    "volume": "50"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-15 13:13",
+    "begin_datetime_utc": "2026-12-15 19:13",
+    "end_datetime_mpt": "2026-12-15 13:17",
+    "end_datetime_utc": "2026-12-15 19:17",
+    "system_marginal_price": "16.83",
+    "volume": "60"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-15 13:00",
+    "begin_datetime_utc": "2026-12-15 19:00",
+    "end_datetime_mpt": "2026-12-15 13:13",
+    "end_datetime_utc": "2026-12-15 19:13",
+    "system_marginal_price": "17.24",
+    "volume": "50"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-15 12:56",
+    "begin_datetime_utc": "2026-12-15 18:56",
+    "end_datetime_mpt": "2026-12-15 13:00",
+    "end_datetime_utc": "2026-12-15 19:00",
+    "system_marginal_price": "17.24",
+    "volume": "50"
+   },
+   {
+    "begin_datetime_mpt": "2026-12-15 12:30",
+    "begin_datetime_utc": "2026-12-15 18:30",
+    "end_datetime_mpt": "2026-12-15 12:56",
+    "end_datetime_utc": "2026-12-15 18:56",
+    "system_marginal_price": "17.59",
+    "volume": "50"
+   }
+  ]
+ },
+ "timestamp": "2026-12-15 19:44:13.296+0000"
+}

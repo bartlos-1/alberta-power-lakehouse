@@ -1,0 +1,9 @@
+resources:
+  dashboards:
+    market_overview:
+      display_name: Alberta Power Market
+      file_path: ../dashboards/alberta_power.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      # Unqualified table names in the dashboard queries resolve to this target's gold schema.
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${resources.schemas.gold.name}

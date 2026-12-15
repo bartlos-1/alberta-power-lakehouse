@@ -1,0 +1,76 @@
+{
+ "timestamp": "2024-11-03 15:00:00.000+0000",
+ "responseCode": "200",
+ "return": [
+  {
+   "asset_name": "Shepard Energy Centre",
+   "asset_ID": "EC04",
+   "asset_type": "SOURCE",
+   "operating_status": "Active",
+   "pool_participant_name": "Shepard Energy Centre Partnership",
+   "pool_participant_ID": "SHEP",
+   "net_to_grid_asset_flag": "Y",
+   "asset_incl_storage_flag": ""
+  },
+  {
+   "asset_name": "Whitla Wind 1",
+   "asset_ID": "WHT1",
+   "asset_type": "SOURCE",
+   "operating_status": "Active",
+   "pool_participant_name": "Capital Power",
+   "pool_participant_ID": "CPC",
+   "net_to_grid_asset_flag": "Y",
+   "asset_incl_storage_flag": ""
+  },
+  {
+   "asset_name": "Travers Solar",
+   "asset_ID": "TVS1",
+   "asset_type": "SOURCE",
+   "operating_status": "Active",
+   "pool_participant_name": "Greengate Power",
+   "pool_participant_ID": "GGP",
+   "net_to_grid_asset_flag": "Y",
+   "asset_incl_storage_flag": ""
+  },
+  {
+   "asset_name": "Summerview Battery",
+   "asset_ID": "SUM1",
+   "asset_type": "SOURCE",
+   "operating_status": "Active",
+   "pool_participant_name": "TransAlta",
+   "pool_participant_ID": "TAU",
+   "net_to_grid_asset_flag": "Y",
+   "asset_incl_storage_flag": "Y"
+  },
+  {
+   "asset_name": "NX01 Nexen Inc #1",
+   "asset_ID": "NX01",
+   "asset_type": "SOURCE",
+   "operating_status": "Active",
+   "pool_participant_name": "ENMAX Balzac LP",
+   "pool_participant_ID": "ENBL",
+   "net_to_grid_asset_flag": "",
+   "asset_incl_storage_flag": ""
+  },
+  {
+   "asset_name": "NX01 Nexen Inc #1",
+   "asset_ID": "NX01",
+   "asset_type": "SOURCE",
+   "operating_status": "Active",
+   "pool_participant_name": "CNOOC Marketing Canada",
+   "pool_participant_ID": "CCMC",
+   "net_to_grid_asset_flag": "",
+   "asset_incl_storage_flag": ""
+  },
+  {
+   "asset_name": "101A 1016 SR #1",
+   "asset_ID": "101A",
+   "asset_type": "SINK",
+   "operating_status": "Retired",
+   "pool_participant_name": "Kinder Morgan Canada Inc.",
+   "pool_participant_ID": "TPI",
+   "net_to_grid_asset_flag": "",
+   "asset_incl_storage_flag": ""
+  }
+ ]
+}
