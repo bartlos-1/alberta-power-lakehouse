@@ -67,3 +67,15 @@ The dashboard is deployed by the bundle as **Alberta Power Market**. If the defi
 or a widget renders wrong, fix it in the UI. Then run
 `databricks bundle generate dashboard --existing-path <path> --resource market_overview` to write the
 corrected JSON back to `dashboards/`.
+
+## 6. Azure Functions (scheduled extraction)
+
+1. Create an Azure account and install the CLI with `brew install azure-cli`. Then run `az login`.
+2. Run `azure/deploy.sh`, which is idempotent. It creates resource group `rg-alberta-power` in
+   `canadacentral` (override with `RG=` / `LOCATION=`), deploys `azure/main.bicep`, copies the three
+   secrets from `.env` into Key Vault, and builds and deploys the function code.
+3. Check the logs: *Function app → Monitor* in the portal, or in Application Insights:
+   `traces | where message has "landed" | order by timestamp desc`.
+4. Redeploy code only: `CODE_ONLY=1 azure/deploy.sh`.
+5. When the Databricks token is rotated, update the `databricks-token` secret in Key Vault (and the
+   `DATABRICKS_TOKEN` GitHub secret used by CI), then restart the function app.

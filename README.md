@@ -16,7 +16,7 @@ Databricks Asset Bundles and GitHub Actions.
 
 ```mermaid
 flowchart LR
-    A[AESO public API<br/>apimgw.aeso.ca] -->|GitHub Actions<br/>every 15 min + daily| B[(UC Volume<br/>raw/landing<br/>JSON envelopes)]
+    A[AESO public API<br/>apimgw.aeso.ca] -->|Azure Functions timers<br/>every 15 min + daily| B[(UC Volume<br/>raw/landing<br/>JSON envelopes)]
     B -->|Auto Loader| C[Bronze<br/>raw text, append-only]
     C -->|parse + expectations<br/>AUTO CDC| D[Silver<br/>typed, deduplicated,<br/>SCD2 asset history]
     D -->|materialized views| E[Gold<br/>star schema]
@@ -56,7 +56,8 @@ The details are in [docs/architecture.md](docs/architecture.md),
 ```
 databricks.yml              bundle: variables, dev/prod targets
 resources/                  schemas, pipeline, job, dashboard (YAML)
-src/aeso_lakehouse/extract  API client, dataset registry, landing writer, CLI (runs in GitHub Actions)
+src/aeso_lakehouse/extract  API client, dataset registry, landing writer, CLI (runs in Azure Functions)
+azure/                      Bicep infrastructure, function app (timer triggers), package + deploy script
 src/aeso_lakehouse/transforms  pure PySpark parsers shared by the pipeline and the tests
 src/pipeline/               Lakeflow Declarative Pipeline: bronze.py, silver.py, gold/*.sql
 src/sql/analysis/           analysis views (rebuilt by the job after each refresh)
@@ -66,7 +67,7 @@ dashboards/                 AI/BI dashboard definition (inside Databricks)
 src/aeso_lakehouse/export   daily export of gold aggregates to JSON for the public site
 site/                       public static dashboard (Observable Plot), deployed to GitHub Pages
 tests/                      extractor unit tests, parser tests and gold SQL tests on local Spark
-.github/workflows/          CI, deploy, ingest (15-min snapshot, daily), manual backfill, Pages site
+.github/workflows/          CI, Databricks deploy, manual backfill and ingest fallback, Pages site
 ```
 
 ## Running it
@@ -74,7 +75,7 @@ tests/                      extractor unit tests, parser tests and gold SQL test
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"          # needs Java 11+ for the local Spark tests
-pytest                           # 49 tests: extractor, parsers, live-API contract, gold SQL, site export
+pytest                           # 54 tests: extractor, parsers, live-API contract, gold SQL, site export, Azure function
 aeso-extract --local-dir ./landing snapshot   # try the extractor without Databricks
 ```
 
@@ -99,5 +100,5 @@ To deploy end to end (Free Edition workspace, landing volume, backfill and sched
 ## Tech
 
 Databricks (Lakeflow Declarative Pipelines, Auto Loader, Unity Catalog, AI/BI dashboards,
-Asset Bundles, serverless), PySpark, Spark SQL, Python (requests, databricks-sdk), pytest,
-GitHub Actions.
+Asset Bundles, serverless), Azure (Functions on Flex Consumption, Key Vault, Application Insights,
+Bicep, managed identity), PySpark, Spark SQL, Python (requests, databricks-sdk), pytest, GitHub Actions.

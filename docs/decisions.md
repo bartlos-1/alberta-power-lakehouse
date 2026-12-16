@@ -69,3 +69,23 @@ collecting data for months.
    OIDC federation to a service principal (which removes the need for a long-lived PAT).
 4. Optionally, run extraction in Azure Data Factory or Azure Functions instead of GitHub Actions. The
    landing contract (envelope format and paths) stays the same.
+
+## ADR-007: Move the scheduled extraction from GitHub Actions to Azure Functions
+
+**Context.** ADR-001 put extraction on GitHub Actions cron. In the first 23 hours after launch, the
+15-minute snapshot workflow ran once instead of about 90 times. The daily run started 10.5 hours late,
+and the daily site export didn't run at all. GitHub documents scheduled workflows as best-effort: runs
+can be delayed or dropped under load, especially frequent schedules on new repositories. The fuel-mix
+history only exists if the snapshots actually run, so this broke a core dataset.
+
+**Decision.** Run the same `aeso_lakehouse.extract` code on Azure Functions timer triggers, on the
+Flex Consumption plan (Python 3.12). The infrastructure is defined in `azure/main.bicep`. The app uses a
+system-assigned managed identity for its storage and for Key Vault. Secrets live in Key Vault and reach
+the app as Key Vault references, never as plain app settings. Logs and failures go to Application
+Insights. GitHub Actions keeps CI, deploys, backfills and a manual fallback for the ingest workflows.
+
+**Consequences.** Timer triggers fire on schedule, and a missed run is reported (`past_due`) instead
+of silently skipped. The extractor code is unchanged; only the trigger is new. Cost is close to zero:
+about 3,000 short runs a month fit within the plan's free monthly allowance, which leaves only a few
+cents for storage and Key Vault operations. The trade-off is a second cloud to operate, which also
+gives the project a realistic Azure + Databricks setup.

@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "azure-functions",
     "pyspark>=3.5,<3.6",
     "pytest>=8",
     "responses>=0.25",

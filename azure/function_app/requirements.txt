@@ -1,0 +1,5 @@
+# The aeso_lakehouse package itself is copied into the deployment package by
+# azure/build_package.py; these are its runtime dependencies.
+azure-functions
+requests>=2.31
+databricks-sdk>=0.40

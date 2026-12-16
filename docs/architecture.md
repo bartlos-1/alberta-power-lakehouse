@@ -2,15 +2,18 @@
 
 ## Data flow
 
-1. **Extract (GitHub Actions).** `aeso-extract` calls the AESO API gateway (`https://apimgw.aeso.ca/public`,
-   with the key in the `API-KEY` header) and uploads each response to a Unity Catalog Volume through the
-   Databricks Files API.
-   - `ingest-snapshot.yml` runs every 15 minutes and lands `csd_summary` (generation by fuel type and
-     interchange) and `csd_assets` (per-asset generation).
-   - `ingest-daily.yml` runs at 08:00 UTC and lands the last 3 days of `pool_price`, `smp` and `load`,
+1. **Extract (Azure Functions, see ADR-007).** `aeso-extract` calls the AESO API gateway
+   (`https://apimgw.aeso.ca/public`, key in the `API-KEY` header) and uploads each response to a Unity
+   Catalog Volume through the Databricks Files API. It runs as a Python function app on the Flex
+   Consumption plan (`azure/`):
+   - The `snapshot` timer runs every 15 minutes (`0 */15 * * * *`) and lands `csd_summary` (generation
+     by fuel type and interchange) and `csd_assets` (per-asset generation).
+   - The `daily` timer runs at 08:00 UTC and lands the last 3 days of `pool_price`, `smp` and `load`,
      plus `asset_list`.
-   - `backfill.yml` is started by hand and lands any historical range of a range dataset. It splits the
-     range into 31-day chunks (7 days for SMP).
+   - Secrets are Key Vault references resolved with the app's managed identity. Runs and failures are
+     logged to Application Insights.
+   - GitHub Actions keeps `backfill.yml` for historical ranges, which it runs in 31-day chunks (7 days
+     for SMP). The ingest workflows remain as manual fallbacks (`workflow_dispatch`).
 2. **Landing.** `/Volumes/<catalog>/raw/landing/<dataset>/ingest_date=YYYY-MM-DD/<window>_<hash>.json`.
    Each file is an envelope `{dataset, params, extracted_at, payload}`. The payload is exactly what the API
    returned.
@@ -50,7 +53,7 @@ same raw files into their own schemas.
 
 | Constraint | Effect on this project |
 |---|---|
-| Outbound internet is limited to trusted domains | API calls run in GitHub Actions, not in Databricks (see ADR-001) |
+| Outbound internet is limited to trusted domains | API calls run in Azure Functions, not in Databricks (ADR-001, ADR-007) |
 | Serverless compute only | The pipeline, job notebooks and dashboard warehouse all run on serverless |
 | One active pipeline per type, 5 concurrent job tasks | A single triggered pipeline and a 4-task job with `max_concurrent_runs: 1` |
 | Daily compute quota | The pipeline is triggered, not continuous. An hourly job hit it on 2026-12-19 and compute stayed off for over a day; the job now runs every 6 hours (`refresh_cron`). Raw files keep landing during an outage and are picked up on the next run |
@@ -61,8 +64,9 @@ same raw files into their own schemas.
 - **API errors.** HTTP 429 and 5xx are retried with exponential backoff, honouring `Retry-After`. If a
   dataset or chunk still fails, it is logged and the run continues. The run then exits non-zero so
   GitHub marks it red.
-- **Missed snapshots.** GitHub cron is best-effort. A late or skipped run leaves a gap, and the gap shows
-  up in `fact_fuel_mix_hourly.snapshot_count`. Hourly averages use whichever snapshots exist.
+- **Missed snapshots.** Timer triggers fire on schedule and flag late runs (`past_due`). Any gap that
+  does happen shows up in `fact_fuel_mix_hourly.snapshot_count`, and hourly averages use whichever
+  snapshots exist.
 - **Revised data.** The daily pull fetches the last 3 days again. A revised payload gets a new file name
   (because its hash changes), and `AUTO CDC` keeps the newest version. An identical payload overwrites
   the same file and is not processed twice.
