@@ -21,7 +21,8 @@
    warnings. `AUTO CDC` then merges into one row per business key, sequenced by `extracted_at`. The asset
    list is stored as SCD Type 2.
 5. **Gold** (`src/pipeline/gold/*.sql`). This layer holds the star schema, built as materialized views.
-6. **Job** (`resources/jobs.yml`). It runs every hour at :20 (Alberta time) and does four things in order:
+6. **Job** (`resources/jobs.yml`). It runs every 6 hours at 02:20, 08:20, 14:20 and 20:20 (Alberta time), so the 02:20 run picks up
+   the daily extract before the site export. It does four things in order:
    refresh the pipeline, rebuild the analysis views, write the data quality summary from the pipeline
    event log, and apply grants.
 7. **Dashboard** (`dashboards/alberta_power.lvdash.json`). The AI/BI dashboard is deployed with the
@@ -39,7 +40,7 @@
 |---|---|---|
 | Schemas | `dev_<user>_bronze`, `dev_<user>_silver`, `dev_<user>_gold` | `bronze`, `silver`, `gold` |
 | Resource names | prefixed `[dev <user>]` | as defined |
-| Job schedule | paused (development mode) | hourly |
+| Job schedule | paused (development mode) | every 6 hours |
 | Deployed by | `databricks bundle deploy` from a laptop | `deploy.yml` after CI passes on `main` |
 
 Both targets read the same landing volume. Extraction only happens once, and dev pipelines replay the
@@ -52,7 +53,7 @@ same raw files into their own schemas.
 | Outbound internet is limited to trusted domains | API calls run in GitHub Actions, not in Databricks (see ADR-001) |
 | Serverless compute only | The pipeline, job notebooks and dashboard warehouse all run on serverless |
 | One active pipeline per type, 5 concurrent job tasks | A single triggered pipeline and a 4-task job with `max_concurrent_runs: 1` |
-| Daily compute quota | The pipeline is triggered, not continuous. Make the job less frequent with the `refresh_cron` variable if the quota is hit |
+| Daily compute quota | The pipeline is triggered, not continuous. An hourly job hit it on 2026-12-19 and compute stayed off for over a day; the job now runs every 6 hours (`refresh_cron`). Raw files keep landing during an outage and are picked up on the next run |
 | No commercial use | This is a personal portfolio project |
 
 ## Failure handling
