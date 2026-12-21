@@ -350,8 +350,12 @@ function tiles(D) {
     const day = dayFmt.format(ymd(latest.date_mpt));
     $("t-day").textContent = price(latest.avg_price);
     $("t-day-sub").textContent = day;
-    $("t-onpeak").textContent = price(latest.on_peak_avg_price);
-    $("t-onpeak-sub").textContent = `Highest hour ${price(latest.max_price)}`;
+    // On-peak is Monday to Saturday, so after a Sunday fall back to the last day that has on-peak hours.
+    const onPeak = full.findLast((d) => d.on_peak_avg_price != null);
+    if (onPeak) {
+      $("t-onpeak").textContent = price(onPeak.on_peak_avg_price);
+      $("t-onpeak-sub").textContent = dayFmt.format(ymd(onPeak.date_mpt));
+    }
     const last30 = full.slice(-30);
     $("t-30d").textContent = price(last30.reduce((s, d) => s + d.avg_price, 0) / last30.length);
     $("t-30d-sub").textContent = `${last30.length} full days`;
