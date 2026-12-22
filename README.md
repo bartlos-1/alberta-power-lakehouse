@@ -10,8 +10,7 @@ Databricks Asset Bundles and GitHub Actions.
 **Live dashboard: https://bartlos-1.github.io/alberta-power-lakehouse/** (refreshed daily from the gold layer)
 
 > **Status:** the extractor has been verified against the live AESO API, and real responses are
-> kept as contract-test fixtures. Deployment to Databricks is in progress
-> (see [docs/setup.md](docs/setup.md)).
+> kept as contract-test fixtures.
 
 ## Architecture
 
