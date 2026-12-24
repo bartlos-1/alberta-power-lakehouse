@@ -28,6 +28,12 @@ if [[ -z "${CODE_ONLY:-}" ]]; then
     exit 1
   fi
 
+  # A new subscription has none of these providers registered; registering is idempotent.
+  echo "== resource providers"
+  for ns in Microsoft.Web Microsoft.KeyVault Microsoft.Storage Microsoft.Insights Microsoft.OperationalInsights; do
+    az provider register -n "$ns" --wait -o none
+  done
+
   echo "== resource group $RG ($LOCATION)"
   az group create -n "$RG" -l "$LOCATION" -o none
 

@@ -1,11 +1,8 @@
 name: Ingest snapshot
 
-# Supply/demand and per-asset generation are only published as "current" values,
-# so history is built by polling. GitHub cron is best-effort (runs can be delayed
-# or skipped); gaps show up in fact_fuel_mix_hourly.snapshot_count.
+# Manual fallback. The 15-minute schedule runs on Azure Functions (azure/, ADR-007),
+# because GitHub cron ran only a few snapshots a day. Run this by hand if Azure is down.
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 concurrency:

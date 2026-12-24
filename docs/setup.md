@@ -71,8 +71,12 @@ corrected JSON back to `dashboards/`.
 ## 6. Azure Functions (scheduled extraction)
 
 1. Create an Azure account and install the CLI with `brew install azure-cli`. Then run `az login`.
+   On an Intel Mac, Homebrew no longer ships the Python the CLI needs; install it from PyPI into a
+   virtualenv instead (`pip install azure-cli`). If the subscription restricts regions (Azure for
+   Students does), check that `LOCATION` is on its allowed list.
 2. Run `azure/deploy.sh`, which is idempotent. It creates resource group `rg-alberta-power` in
-   `canadacentral` (override with `RG=` / `LOCATION=`), deploys `azure/main.bicep`, copies the three
+   `canadacentral` (override with `RG=` / `LOCATION=`), registers the resource providers a new
+   subscription lacks, deploys `azure/main.bicep`, copies the three
    secrets from `.env` into Key Vault, and builds and deploys the function code.
 3. Check the logs: *Function app → Monitor* in the portal, or in Application Insights:
    `traces | where message has "landed" | order by timestamp desc`.
