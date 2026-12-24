@@ -74,7 +74,7 @@ tests/                      extractor unit tests, parser tests and gold SQL test
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"          # needs Java 11+ for the local Spark tests
-pytest                           # 48 tests: extractor, parsers, live-API contract, gold SQL, site export
+pytest                           # 49 tests: extractor, parsers, live-API contract, gold SQL, site export
 aeso-extract --local-dir ./landing snapshot   # try the extractor without Databricks
 ```
 

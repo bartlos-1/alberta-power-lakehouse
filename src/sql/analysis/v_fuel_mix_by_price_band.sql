@@ -1,7 +1,10 @@
 -- What is running when prices are high? Compares each fuel's average share of
--- generation in the most expensive 5% of hours against all other hours.
+-- generation in the most expensive 5% of hours against all other hours. Prices are
+-- ranked only among hours that have fuel-mix data: ranking over the full price history
+-- (from 2020) would set the threshold from the 2021-2023 price spikes, which the
+-- snapshot period (from December 2026) almost never reaches.
 CREATE OR REPLACE VIEW ${aeso_catalog}.${aeso_gold_schema}.v_fuel_mix_by_price_band
-COMMENT 'Average generation share by fuel type in the top-5% price hours vs all other hours'
+COMMENT 'Average generation share by fuel type in the top-5% price hours vs all other hours, ranked among hours with fuel-mix data'
 AS
 WITH ranked AS (
   SELECT
@@ -9,6 +12,9 @@ WITH ranked AS (
     PERCENT_RANK() OVER (ORDER BY pool_price) AS price_pct_rank
   FROM ${aeso_catalog}.${aeso_gold_schema}.fact_pool_price_hourly
   WHERE is_settled
+    AND interval_start_utc IN (
+      SELECT interval_start_utc FROM ${aeso_catalog}.${aeso_gold_schema}.fact_fuel_mix_hourly
+    )
 ),
 banded AS (
   SELECT

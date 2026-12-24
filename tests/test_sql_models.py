@@ -5,7 +5,7 @@ would produce), then every gold model and analysis view is executed in dependenc
 order. This catches SQL errors and checks the key business rules.
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pytest
 from conftest import ROOT, envelope, load_fixture, render_sql
@@ -173,3 +173,28 @@ def test_load_accuracy_and_daily_summary(models):
     assert {r.hours for r in acc} == {1}  # two complete hours, different HE
     daily = models["v_daily_price_summary"].collect()
     assert sum(r.settled_hours for r in daily) == 4
+
+
+def test_fuel_mix_price_bands_rank_only_hours_with_generation(spark):
+    """The top-5% band is relative to hours that have generation data. Older hours, with
+    much higher prices and no fuel mix, must not set the threshold."""
+    hour = lambda h: datetime(2026, 12, 1) + timedelta(hours=h)  # noqa: E731
+    old = [(hour(h), 500.0, True) for h in range(20)]  # pricey history, no fuel mix
+    recent = [(hour(100 + i), p, True) for i, p in enumerate([10.0, 20.0, 30.0, 90.0])]
+    spark.createDataFrame(
+        old + recent, "interval_start_utc timestamp, pool_price double, is_settled boolean"
+    ).createOrReplaceTempView("band_fact_pool_price_hourly")
+    spark.createDataFrame(
+        [(ts, f, 0.5, 100.0, 0.4) for ts, _, _ in recent for f in ("WIND", "COGENERATION")],
+        "interval_start_utc timestamp, fuel_type string, generation_share double, "
+        "avg_net_generation_mw double, capacity_factor double",
+    ).createOrReplaceTempView("band_fact_fuel_mix_hourly")
+    spark.createDataFrame(
+        [("WIND", "Wind", "Renewable"), ("COGENERATION", "Gas - cogeneration", "Fossil")],
+        "fuel_type string, fuel_name string, fuel_group string",
+    ).createOrReplaceTempView("band_dim_fuel_type")
+
+    sql = render_sql(ANALYSIS_DIR / "v_fuel_mix_by_price_band.sql").replace("gold_", "band_")
+    hours = {(r.price_band, r.fuel_name): r.hours for r in spark.sql(sql).collect()}
+    assert hours[("Top 5% price hours", "Wind")] == 1  # the $90 hour
+    assert hours[("Other hours", "Wind")] == 3

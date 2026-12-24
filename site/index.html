@@ -71,7 +71,7 @@
 
     <section class="card">
       <div class="card-head"><h2>Generation share in high-price hours</h2></div>
-      <p class="sub">Most expensive 5% of hours compared with all other hours</p>
+      <p class="sub" id="band-sub">Most expensive 5% vs other hours with generation data</p>
       <div class="chart" id="chart-band"></div>
       <details><summary>Data table</summary><div class="table-wrap" id="table-band"></div></details>
     </section>
@@ -92,7 +92,7 @@
 
   <section class="card">
     <div class="card-head"><h2>About this project</h2></div>
-    <p>This dashboard is the output of a data engineering project on Databricks. Auto Loader and Lakeflow pipelines ingest Alberta electricity market data from the AESO public API and move it through bronze, silver and gold layers into a SQL star schema, with more than 61,000 hourly pool prices since 2020. Power plant history is kept as a Type 2 slowly changing dimension, so past records are not overwritten. Automated data-quality checks and 48 tests guard the pipeline, which is deployed with Databricks Asset Bundles and GitHub Actions and governed in Unity Catalog.</p>
+    <p>This dashboard is the output of a data engineering project on Databricks. Auto Loader and Lakeflow pipelines ingest Alberta electricity market data from the AESO public API and move it through bronze, silver and gold layers into a SQL star schema, with more than 61,000 hourly pool prices since 2020. Power plant history is kept as a Type 2 slowly changing dimension, so past records are not overwritten. Automated data-quality checks and 49 tests guard the pipeline, which is deployed with Databricks Asset Bundles and GitHub Actions and governed in Unity Catalog.</p>
     <p>To check the methodology, the pool price is recalculated from the raw data and compared with AESO's published figures. The two match to within $0.002/MWh.</p>
   </section>
 

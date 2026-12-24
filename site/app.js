@@ -254,16 +254,19 @@ function currentMix(D) {
 function collectingNote(D, what) {
   const fm = D.coverage.find((c) => c.dataset === "fuel_mix");
   const since = fm?.first_mpt ? dayFmt.format(ymd(fm.first_mpt)) : "recently";
-  return `Not enough data yet. Generation by fuel is recorded every 15 minutes since ${since}. ${what}`;
+  return `Not enough data yet. Generation by fuel has been recorded since ${since}. ${what}`;
 }
 
 function priceBand(D) {
   const el = $("chart-band");
   const data = D.fuel_mix_by_price_band;
-  const hoursTop = data.find((d) => d.price_band === BANDS[0])?.hours ?? 0;
+  const hoursIn = (band) => data.find((d) => d.price_band === band)?.hours ?? 0;
+  const [hoursTop, hoursOther] = BANDS.map(hoursIn);
+  $("band-sub").textContent =
+    `Most expensive 5% vs other hours (${nf0.format(hoursTop)} and ${nf0.format(hoursOther)} hours so far)`;
   if (hoursTop < 5) {
     $("table-band").textContent = "No data yet.";
-    return empty(el, collectingNote(D, "This chart fills in as high-price hours are recorded."));
+    return empty(el, collectingNote(D, `High-price hours recorded: ${hoursTop} of 5 needed.`));
   }
   const colors = [series(1), series(2)];
   const fuels = [...new Set(data.map((d) => d.fuel_name))];
