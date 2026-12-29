@@ -273,14 +273,15 @@ function priceBand(D) {
   const plot = Plot.plot(base(el, {
     marginLeft: LABEL_COL,
     x: { label: "Share of generation", tickFormat: (v) => pct(v), nice: true },
-    y: { label: null, domain: fuels, padding: 0.25 },
-    fy: { axis: null },
+    // Grouped bars: one row per fuel (fy), one bar per price band inside it (y).
+    fy: { label: null, domain: fuels, axis: "left", padding: 0.2 },
+    y: { axis: null, domain: BANDS, padding: 0.05 },
     color: { domain: BANDS, range: colors },
     marks: [
       Plot.gridX({ stroke: css("--grid"), strokeOpacity: 1 }),
-      Plot.barX(data, Plot.groupY({}, { y: "fuel_name", x: "avg_generation_share", fill: "price_band", rx: 4, insetTop: 2, insetBottom: 2 })),
+      Plot.barX(data, { fy: "fuel_name", y: "price_band", x: "avg_generation_share", fill: "price_band", rx: 2 }),
       Plot.ruleX([0], { stroke: css("--axis") }),
-      Plot.tip(data, Plot.pointerY({ y: "fuel_name", x: "avg_generation_share", ...tipStyle(), title: (d) => `${d.fuel_name}\n${d.price_band}: ${pct(d.avg_generation_share, 1)}` })),
+      Plot.tip(data, Plot.pointerY({ fy: "fuel_name", y: "price_band", x: "avg_generation_share", ...tipStyle(), title: (d) => `${d.fuel_name}\n${d.price_band}: ${pct(d.avg_generation_share, 1)}` })),
     ],
   }));
   el.replaceChildren(legend(BANDS.map((b, i) => [b, colors[i]])), plot);
